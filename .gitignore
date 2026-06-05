@@ -1,0 +1,29 @@
+# OS/editor noise
+*~
+*.swp
+*.swo
+.DS_Store
+
+# Runtime/cache files that should not be managed as dotfiles
+*.log
+*.tmp
+*.bak
+Cookies*
+Local State
+Network Persistent State
+SharedStorage*
+Trust Tokens*
+DIPS*
+TransportSecurity
+
+# Common secret-bearing config
+**/hosts.yml
+**/credentials.json
+**/ngrok.yml
+**/*token*
+**/*secret*
+**/*key*
+**/*.pem
+**/*.db
+**/*.sqlite
+**/*.sqlite3
