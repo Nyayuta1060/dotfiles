@@ -1,0 +1,17 @@
+export PYENV_ROOT="$HOME/.pyenv"
+command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"
+export PYENV_ROOT="$HOME/.pyenv"
+command -v pyenv >/dev/null || export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init -)"
+
+export PATH=$HOME/.progate/bin:$PATH
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/home/nyayuta/.lmstudio/bin"
+# End of LM Studio CLI section
+
+
+. "$HOME/.atuin/bin/env"
+
+eval "$(atuin init zsh)"

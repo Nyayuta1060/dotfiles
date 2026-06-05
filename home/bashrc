@@ -1,0 +1,78 @@
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init - bash)"
+eval "$(pyenv virtualenv-init -)"
+alias cursor='/opt/cursor/cursor.AppImage --no-sandbox'
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+export GOOGLE_CLOUD_PROJECT="nyayutas-project"
+
+export PATH=$HOME/.progate/bin:$PATH
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/home/nyayuta/.lmstudio/bin"
+# End of LM Studio CLI section
+
+source ~/.git-completion.bash
+. "$HOME/.cargo/env"
+source /opt/ros/jazzy/setup.bash
+source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash
+source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash
+
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init --path)"
+
+# >>> splashboard >>>
+# Added by `splashboard install`. Safe to remove.
+eval "$(splashboard init bash)"
+# <<< splashboard <<<
+export PATH=~/.local/bin:"$PATH"
+
+export STM32_PRG_PATH=/home/nyayuta/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init --path)"
+
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init --path)"
+
+#
+
+. "$HOME/.atuin/bin/env"
+
+[[ -f ~/.bash-preexec.sh ]] && source ~/.bash-preexec.sh
+eval "$(atuin init bash)"
+
+# ===== CLI tools =====
+
+# mise
+eval "$("$HOME/.local/bin/mise" activate bash)"
+
+# zoxide
+eval "$(zoxide init bash)"
+
+# direnv
+eval "$(direnv hook bash)"
+
+# aliases
+alias ls='eza --icons'
+alias ll='eza -lah --icons'
+alias la='eza -a --icons'
+alias tree='eza --tree'
+
+alias cat='batcat'
+alias bat='batcat'
+
+alias grep='rg'
+
+alias fd='fdfind'
+
+alias top='btm'
+
+# editor
+alias vim='nvim'
+
