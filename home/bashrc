@@ -1,78 +1,50 @@
-export PYENV_ROOT="$HOME/.pyenv"
-[[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init - bash)"
-eval "$(pyenv virtualenv-init -)"
-alias cursor='/opt/cursor/cursor.AppImage --no-sandbox'
+common_shell_config="${XDG_CONFIG_HOME:-$HOME/.config}/shell/common.sh"
+[ -f "$common_shell_config" ] && . "$common_shell_config"
+unset common_shell_config
+
+if command -v pyenv >/dev/null 2>&1; then
+  eval "$(pyenv init - bash)"
+  pyenv_virtualenv_init="$(pyenv virtualenv-init - 2>/dev/null)" && eval "$pyenv_virtualenv_init"
+  unset pyenv_virtualenv_init
+fi
 
 export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-export GOOGLE_CLOUD_PROJECT="nyayutas-project"
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh"
+[ -s "$NVM_DIR/bash_completion" ] && . "$NVM_DIR/bash_completion"
 
-export PATH=$HOME/.progate/bin:$PATH
+[ -f "$HOME/.git-completion.bash" ] && . "$HOME/.git-completion.bash"
+[ -f /opt/ros/jazzy/setup.bash ] && . /opt/ros/jazzy/setup.bash
+[ -f /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash ] && . /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash
 
-# Added by LM Studio CLI (lms)
-export PATH="$PATH:/home/nyayuta/.lmstudio/bin"
-# End of LM Studio CLI section
+if command -v splashboard >/dev/null 2>&1; then
+  eval "$(splashboard init bash)"
+fi
 
-source ~/.git-completion.bash
-. "$HOME/.cargo/env"
-source /opt/ros/jazzy/setup.bash
-source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash
-source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.bash
+if command -v atuin >/dev/null 2>&1; then
+  [ -f "$HOME/.bash-preexec.sh" ] && . "$HOME/.bash-preexec.sh"
+  eval "$(atuin init bash)"
+fi
 
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init --path)"
+if [ -x "$HOME/.local/bin/mise" ]; then
+  eval "$("$HOME/.local/bin/mise" activate bash)"
+fi
 
-# >>> splashboard >>>
-# Added by `splashboard install`. Safe to remove.
-eval "$(splashboard init bash)"
-# <<< splashboard <<<
-export PATH=~/.local/bin:"$PATH"
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"
+command -v direnv >/dev/null 2>&1 && eval "$(direnv hook bash)"
 
-export STM32_PRG_PATH=/home/nyayuta/STMicroelectronics/STM32Cube/STM32CubeProgrammer/bin
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init --path)"
+[[ $- != *i* ]] && return
 
-export PYENV_ROOT="$HOME/.pyenv"
-export PATH="$PYENV_ROOT/bin:$PATH"
-eval "$(pyenv init --path)"
+alias cursor='/opt/cursor/cursor.AppImage --no-sandbox'
 
-#
+command -v eza >/dev/null 2>&1 && alias ls='eza --icons'
+command -v eza >/dev/null 2>&1 && alias ll='eza -lah --icons'
+command -v eza >/dev/null 2>&1 && alias la='eza -a --icons'
+command -v eza >/dev/null 2>&1 && alias tree='eza --tree'
 
-. "$HOME/.atuin/bin/env"
+command -v batcat >/dev/null 2>&1 && alias cat='batcat'
+command -v batcat >/dev/null 2>&1 && alias bat='batcat'
 
-[[ -f ~/.bash-preexec.sh ]] && source ~/.bash-preexec.sh
-eval "$(atuin init bash)"
-
-# ===== CLI tools =====
-
-# mise
-eval "$("$HOME/.local/bin/mise" activate bash)"
-
-# zoxide
-eval "$(zoxide init bash)"
-
-# direnv
-eval "$(direnv hook bash)"
-
-# aliases
-alias ls='eza --icons'
-alias ll='eza -lah --icons'
-alias la='eza -a --icons'
-alias tree='eza --tree'
-
-alias cat='batcat'
-alias bat='batcat'
-
-alias grep='rg'
-
-alias fd='fdfind'
-
-alias top='btm'
-
-# editor
-alias vim='nvim'
-
+command -v rg >/dev/null 2>&1 && alias grep='rg'
+command -v fdfind >/dev/null 2>&1 && alias fd='fdfind'
+command -v btm >/dev/null 2>&1 && alias top='btm'
+command -v nvim >/dev/null 2>&1 && alias vim='nvim'

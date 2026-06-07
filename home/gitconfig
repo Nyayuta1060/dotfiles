@@ -9,3 +9,15 @@
 	helper = !/usr/bin/gh auth git-credential
 [init]
 	defaultBranch = main
+[pull]
+	rebase = false
+[push]
+	autoSetupRemote = true
+[core]
+	editor = nvim
+[diff]
+	colorMoved = default
+[rerere]
+	enabled = true
+[include]
+	path = ~/.gitconfig.local
