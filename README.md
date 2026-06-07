@@ -6,6 +6,7 @@
 
 - `home/`: `$HOME` 直下に置く設定
 - `home/shell/common.sh`: bash/zsh から読む共通 shell 設定
+- `home/gitignore_global`: Git のグローバル ignore 設定
 - `config/`: `$XDG_CONFIG_HOME`、通常は `~/.config` 配下に置く設定
 - `install.sh`: 管理対象ファイルをホームディレクトリへシンボリックリンクするスクリプト
 
@@ -29,6 +30,7 @@
 
 - `~/.shell_local`: shell 用の PATH、環境変数、alias など
 - `~/.gitconfig.local`: Git のローカル設定
+- `~/.gitignore_global`: OS、エディタ、一時ファイルなどの共通 ignore
 
 ## 依存ツールの目安
 

@@ -15,9 +15,27 @@
 	autoSetupRemote = true
 [core]
 	editor = nvim
+	excludesFile = ~/.gitignore_global
 [diff]
 	colorMoved = default
+[fetch]
+	prune = true
+[branch]
+	sort = -committerdate
+[tag]
+	sort = version:refname
+[column]
+	ui = auto
 [rerere]
 	enabled = true
+[alias]
+	st = status --short --branch
+	co = checkout
+	br = branch
+	ci = commit
+	sw = switch
+	lg = log --graph --decorate --oneline --all
+	last = log -1 --stat
+	unstage = restore --staged
 [include]
 	path = ~/.gitconfig.local

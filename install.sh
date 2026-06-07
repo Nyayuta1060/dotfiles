@@ -90,6 +90,7 @@ link_file "$repo_dir/home/zshrc" "$HOME/.zshrc"
 link_file "$repo_dir/home/bashrc" "$HOME/.bashrc"
 link_file "$repo_dir/home/profile" "$HOME/.profile"
 link_file "$repo_dir/home/gitconfig" "$HOME/.gitconfig"
+link_file "$repo_dir/home/gitignore_global" "$HOME/.gitignore_global"
 link_file "$repo_dir/home/shell/common.sh" "$config_home/shell/common.sh"
 
 link_file "$repo_dir/config/ghostty/config" "$config_home/ghostty/config"
