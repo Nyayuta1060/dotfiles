@@ -1,1 +1,69 @@
-window-decoration = server
+# Practical defaults for daily development.
+
+# Readability: JetBrains Mono for code, Noto CJK for Japanese fallback.
+font-family = JetBrains Mono
+font-family = Noto Sans Mono CJK JP
+font-size = 12.5
+adjust-cell-height = 8%
+font-shaping-break = cursor
+
+# Clear, low-glare theme with enough contrast for long sessions.
+theme = TokyoNight Storm
+minimum-contrast = 1.1
+bold-color = bright
+faint-opacity = 0.65
+
+# Cursor and mouse behavior.
+cursor-style = block
+cursor-style-blink = false
+cursor-click-to-move = true
+mouse-hide-while-typing = true
+mouse-scroll-multiplier = precision:1,discrete:4
+
+# Window layout. Keep the existing client-side decoration preference.
+window-decoration = client
+window-padding-x = 8
+window-padding-y = 8
+window-padding-balance = true
+window-save-state = always
+resize-overlay = never
+gtk-titlebar-style = tabs
+gtk-toolbar-style = flat
+gtk-wide-tabs = false
+
+# History, links, clipboard, and safer paste behavior.
+scrollback-limit = 50000000
+scroll-to-bottom = keystroke,output
+link-url = true
+link-previews = true
+copy-on-select = true
+clipboard-trim-trailing-spaces = true
+clipboard-paste-protection = true
+clipboard-paste-bracketed-safe = true
+
+# Shell integration and useful long-running command notifications.
+shell-integration = detect
+shell-integration-features = cursor,title,no-sudo,no-ssh-env,no-ssh-terminfo,path
+notify-on-command-finish = unfocused
+notify-on-command-finish-action = no-bell,notify
+notify-on-command-finish-after = 30s
+
+# Keep new windows, tabs, and splits in the current directory.
+window-inherit-working-directory = true
+tab-inherit-working-directory = true
+split-inherit-working-directory = true
+window-inherit-font-size = true
+
+# Extra ergonomic shortcuts. Defaults such as Ctrl+Shift+C/V are preserved.
+keybind = ctrl+shift+r=reload_config
+keybind = ctrl+shift+backspace=clear_screen
+keybind = ctrl+shift+space=toggle_command_palette
+keybind = ctrl+alt+h=goto_split:left
+keybind = ctrl+alt+j=goto_split:down
+keybind = ctrl+alt+k=goto_split:up
+keybind = ctrl+alt+l=goto_split:right
+keybind = ctrl+alt+shift+h=resize_split:left,10
+keybind = ctrl+alt+shift+j=resize_split:down,10
+keybind = ctrl+alt+shift+k=resize_split:up,10
+keybind = ctrl+alt+shift+l=resize_split:right,10
+keybind = ctrl+alt+equal=equalize_splits
