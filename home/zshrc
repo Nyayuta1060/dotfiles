@@ -67,3 +67,5 @@ if [[ -n ${homebrew_prefix:-} && -f "$homebrew_prefix/share/zsh-syntax-highlight
   source "$homebrew_prefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 fi
 unset homebrew_prefix
+
+eval "$($HOME/.local/bin/mise activate zsh)"

@@ -9,6 +9,8 @@
 - `home/gitignore_global`: Git のグローバル ignore 設定
 - `config/`: `$XDG_CONFIG_HOME`、通常は `~/.config` 配下に置く設定
 - `install.sh`: 管理対象ファイルをホームディレクトリへシンボリックリンクするスクリプト
+- Neovim: `config/nvim/` を編集すると `~/.config/nvim` に反映されます
+- `prompts/`: AI assistant 用の汎用プロンプト、作業方針、質問票
 
 ## 使い方
 
