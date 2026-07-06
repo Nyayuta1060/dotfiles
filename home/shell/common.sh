@@ -35,4 +35,26 @@ if [ -x /home/linuxbrew/.linuxbrew/bin/brew ]; then
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 fi
 
+
+# Interactive aliases shared by bash and zsh.
+case $- in
+  *i*)
+    alias cursor='/opt/cursor/cursor.AppImage --no-sandbox'
+
+    command -v eza >/dev/null 2>&1 && alias ls='eza --icons'
+    command -v eza >/dev/null 2>&1 && alias ll='eza -lah --icons'
+    command -v eza >/dev/null 2>&1 && alias la='eza -a --icons'
+    command -v eza >/dev/null 2>&1 && alias tree='eza --tree'
+
+    command -v batcat >/dev/null 2>&1 && alias cat='batcat'
+    command -v batcat >/dev/null 2>&1 && alias bat='batcat'
+
+    command -v rg >/dev/null 2>&1 && alias grep='rg'
+    command -v fdfind >/dev/null 2>&1 && alias fd='fdfind'
+    command -v btm >/dev/null 2>&1 && alias top='btm'
+    command -v nvim >/dev/null 2>&1 && alias vim='nvim'
+    ;;
+esac
+
+# Machine-local settings take precedence over shared defaults.
 [ -f "$HOME/.shell_local" ] && . "$HOME/.shell_local"

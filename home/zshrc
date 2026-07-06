@@ -4,8 +4,66 @@ unset common_shell_config
 
 if command -v pyenv >/dev/null 2>&1; then
   eval "$(pyenv init - zsh)"
+  pyenv_virtualenv_init="$(pyenv virtualenv-init - 2>/dev/null)" && eval "$pyenv_virtualenv_init"
+  unset pyenv_virtualenv_init
 fi
 
+export NVM_DIR="$HOME/.nvm"
+[[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
+
+[[ -f /opt/ros/jazzy/setup.zsh ]] && source /opt/ros/jazzy/setup.zsh
+[[ -f /usr/share/colcon_argcomplete/hook/colcon-argcomplete.zsh ]] && source /usr/share/colcon_argcomplete/hook/colcon-argcomplete.zsh
+
+if command -v splashboard >/dev/null 2>&1; then
+  eval "$(splashboard init zsh)"
+fi
+
+# Warp-like completion and command-line UI.
+if command -v brew >/dev/null 2>&1; then
+  homebrew_prefix="$(brew --prefix)"
+  fpath=("$homebrew_prefix/share/zsh-completions" $fpath)
+
+  autoload -Uz compinit
+  compinit
+
+  zstyle ':completion:*' menu select
+  zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+  # Load fzf's Ctrl-T/Alt-C bindings before fzf-tab claims Tab.
+  if [[ -x "$homebrew_prefix/bin/fzf" ]]; then
+    source <("$homebrew_prefix/bin/fzf" --zsh)
+  fi
+
+  # fzf-tab must load after compinit and before widget-wrapping plugins.
+  if [[ -f "$homebrew_prefix/opt/zinit/zinit.zsh" ]]; then
+    source "$homebrew_prefix/opt/zinit/zinit.zsh"
+    zinit light Aloxaf/fzf-tab
+  fi
+
+  if [[ -f "$homebrew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
+    source "$homebrew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+    ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+  fi
+fi
+
+# Atuin intentionally loads after fzf so Ctrl-R uses Atuin's richer history.
 if command -v atuin >/dev/null 2>&1; then
   eval "$(atuin init zsh)"
 fi
+
+if [[ -x "$HOME/.local/bin/mise" ]]; then
+  eval "$("$HOME/.local/bin/mise" activate zsh)"
+fi
+
+command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
+command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)"
+
+if command -v starship >/dev/null 2>&1; then
+  eval "$(starship init zsh)"
+fi
+
+# Keep syntax highlighting last so it can wrap all previously defined widgets.
+if [[ -n ${homebrew_prefix:-} && -f "$homebrew_prefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
+  source "$homebrew_prefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+fi
+unset homebrew_prefix

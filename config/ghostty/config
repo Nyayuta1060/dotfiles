@@ -42,7 +42,8 @@ clipboard-paste-protection = true
 clipboard-paste-bracketed-safe = true
 
 # Shell integration and useful long-running command notifications.
-shell-integration = detect
+command = /home/linuxbrew/.linuxbrew/bin/zsh
+shell-integration = zsh
 shell-integration-features = cursor,title,no-sudo,no-ssh-env,no-ssh-terminfo,path
 notify-on-command-finish = unfocused
 notify-on-command-finish-action = no-bell,notify
