@@ -69,3 +69,4 @@ fi
 unset homebrew_prefix
 
 eval "$($HOME/.local/bin/mise activate zsh)"
+alias timg="timg -pk -U"
