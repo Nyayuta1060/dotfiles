@@ -9,7 +9,9 @@ This configuration is managed from `~/workspace/dotfiles/config/nvim` and linked
 
 ## Typst
 
-- Open a `.typ` file and run `:TypstPreviewToggle` to start or stop preview.
+- Open a `.typ` file and run `:TypstPreview` to start preview.
+- `:TypstPreviewToggle` starts or stops preview.
+- These commands are registered as lazy-load triggers, so command completion can find them before the plugin is loaded.
 - `<leader>tp` toggles Typst preview.
 - `<leader>tf` toggles preview cursor following.
 - `typst-preview.nvim` uses local preview dependencies under Neovim's data directory.

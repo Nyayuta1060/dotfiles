@@ -2,6 +2,16 @@ return {
   {
     "chomosuke/typst-preview.nvim",
     ft = "typst",
+    cmd = {
+      "TypstPreview",
+      "TypstPreviewStop",
+      "TypstPreviewToggle",
+      "TypstPreviewUpdate",
+      "TypstPreviewFollowCursor",
+      "TypstPreviewNoFollowCursor",
+      "TypstPreviewFollowCursorToggle",
+      "TypstPreviewSyncCursor",
+    },
     version = "1.*",
     opts = function()
       local tinymist = require("nyayuta.tools").executable("tinymist", "~/.local/bin/tinymist")
