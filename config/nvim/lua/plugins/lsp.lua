@@ -1,47 +1,59 @@
 return {
   {
-    "hrsh7th/cmp-nvim-lsp",
+    "mason-org/mason.nvim",
+    lazy = false,
+    opts = {},
+  },
+  {
+    "mason-org/mason-lspconfig.nvim",
+    dependencies = {
+      "mason-org/mason.nvim",
+      "neovim/nvim-lspconfig",
+    },
+    opts = {
+      automatic_enable = false,
+    },
+  },
+  {
+    "neovim/nvim-lspconfig",
+    dependencies = {
+      "hrsh7th/cmp-nvim-lsp",
+    },
     config = function()
       local tools = require("nyayuta.tools")
-      local capabilities = require("cmp_nvim_lsp").default_capabilities(
-        vim.lsp.protocol.make_client_capabilities()
-      )
+      local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-      local function typst_root(path)
-        local markers = vim.fs.find({ "typst.toml", ".git" }, { path = path, upward = true })
-        if #markers > 0 then
-          return vim.fs.dirname(markers[1])
-        end
-        return vim.fs.dirname(path)
-      end
+      vim.diagnostic.config({
+        severity_sort = true,
+        virtual_text = {
+          source = "if_many",
+          spacing = 2,
+        },
+      })
 
-      vim.api.nvim_create_autocmd("FileType", {
-        pattern = "typst",
+      vim.api.nvim_create_autocmd("LspAttach", {
         callback = function(event)
-          local tinymist = tools.executable("tinymist", "~/.local/bin/tinymist")
-          if not tinymist then
-            return
-          end
-
-          local name = vim.api.nvim_buf_get_name(event.buf)
-          if name == "" then
-            return
-          end
-
-          for _, client in ipairs(vim.lsp.get_active_clients({ bufnr = event.buf })) do
-            if client.name == "tinymist" then
-              return
-            end
-          end
-
-          vim.lsp.start({
-            name = "tinymist",
-            cmd = { tinymist },
-            root_dir = typst_root(name),
-            capabilities = capabilities,
-          }, { bufnr = event.buf })
+          local opts = { buffer = event.buf }
+          vim.keymap.set("n", "gd", vim.lsp.buf.definition, opts)
+          vim.keymap.set("n", "gr", vim.lsp.buf.references, opts)
+          vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
+          vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, opts)
+          vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, opts)
+          vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, opts)
+          vim.keymap.set("n", "[d", function()
+            vim.diagnostic.jump({ count = -1, float = true })
+          end, opts)
+          vim.keymap.set("n", "]d", function()
+            vim.diagnostic.jump({ count = 1, float = true })
+          end, opts)
         end,
       })
+
+      vim.lsp.config("tinymist", {
+        cmd = { tools.executable("tinymist", "~/.local/bin/tinymist") or "tinymist" },
+        capabilities = capabilities,
+      })
+      vim.lsp.enable("tinymist")
     end,
   },
 }

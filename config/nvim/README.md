@@ -6,6 +6,7 @@ This configuration is managed from `~/workspace/dotfiles/config/nvim` and linked
 
 - `lazy.nvim` is bootstrapped automatically on first launch.
 - Plugin versions are locked in `lazy-lock.json`.
+- `mason.nvim` is available for managing external LSP, linter, and formatter tools.
 
 ## Typst
 
@@ -20,5 +21,23 @@ This configuration is managed from `~/workspace/dotfiles/config/nvim` and linked
 
 - Completion is provided by `nvim-cmp`.
 - Buffer, path, command-line, snippet, and LSP completion sources are enabled.
-- Typst LSP completion uses `tinymist` when the `tinymist` executable is available in `PATH`.
-- This machine currently runs Neovim 0.9.5, so this config avoids plugins that require Neovim 0.10 or newer.
+- LSP configuration uses Neovim 0.12's `vim.lsp.config` / `vim.lsp.enable` APIs.
+- Typst LSP completion uses `tinymist` from `PATH` or `~/.local/bin/tinymist`.
+
+## Navigation and editing
+
+- Telescope keymaps:
+  - `<leader>ff`: find files
+  - `<leader>fg`: live grep
+  - `<leader>fb`: find buffers
+  - `<leader>fh`: help tags
+- Oil keymap:
+  - `<leader>o`: open file manager
+- Typst preview keymaps:
+  - `<leader>tp`: toggle Typst preview
+  - `<leader>tf`: toggle preview cursor following
+
+## Runtime
+
+- This config expects Neovim 0.12 or newer.
+- Neovim is installed locally at `~/.local/opt/nvim-linux-x86_64` and exposed as `~/.local/bin/nvim`.
