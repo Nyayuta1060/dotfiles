@@ -1,0 +1,9 @@
+[merge]
+	conflictStyle = zdiff3
+[core]
+	pager = "if command -v delta >/dev/null 2>&1; then exec delta; fi; exec sh -c \"${PAGER:-less}\""
+[interactive]
+	diffFilter = "if command -v delta >/dev/null 2>&1; then exec delta --color-only; fi; exec cat"
+[delta]
+	navigate = true
+	line-numbers = true
