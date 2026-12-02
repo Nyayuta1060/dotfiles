@@ -9,6 +9,7 @@
 - `home/gitignore_global`: Git のグローバル ignore 設定
 - `config/`: `$XDG_CONFIG_HOME`、通常は `~/.config` 配下に置く設定
 - `install.sh`: 管理対象ファイルをホームディレクトリへシンボリックリンクするスクリプト
+- `check.sh`: シェル設定、リンク元、Ghostty 設定を検証するスクリプト
 
 ## 使い方
 
@@ -55,6 +56,14 @@ Linuxbrew の zsh を使う場合は、[サンプル](config/ghostty/config.loca
 - CLI replacements: `eza`, `batcat`, `rg`, `fdfind`, `btm`, `nvim`
 - runtimes: `pyenv`, `pyenv-virtualenv`, `nvm`, `cargo`
 - development: `gh`, `ros-jazzy`, `colcon-argcomplete`
+
+## 設定の検証
+
+```sh
+./check.sh
+```
+
+Zsh と Ghostty の検証は、対応するコマンドが見つかった場合に実行します。
 
 ## 復元
 
