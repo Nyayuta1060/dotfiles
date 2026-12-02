@@ -1,0 +1,17 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check installer syntax
+        run: bash -n install.sh
+      - name: Check dry run, backup, and repeat install
+        run: bash tests/install.sh

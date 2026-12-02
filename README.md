@@ -34,13 +34,29 @@
 - `~/.gitconfig.local`: Git のローカル設定
 - `~/.gitignore_global`: OS、エディタ、一時ファイルなどの共通 ignore
 
+## fzf と Git
+
+zsh の `Ctrl-T` でファイルやディレクトリをプレビューしながらコマンド行に挿入し、`Alt-C` でディレクトリを選んで移動します。`fd` または Ubuntu の `fdfind` があれば `.git` を除いて候補を探し、どちらもなければ fzf 標準の検索を使います。`Ctrl-R` は Atuin が入っていれば Atuin で履歴を検索します。
+
+Git は `zdiff3` でコンフリクトの共通祖先を表示します。`delta` があれば差分の表示に使い、なければ通常のページャーに戻ります。既存の `~/.gitconfig` から共通設定だけ読み込む場合は、`config/git/dotfiles.gitconfig` を `~/.gitconfig.dotfiles` にリンクして `git config --global --add include.path .gitconfig.dotfiles` を１回実行します。
+
+## mise で CLI を揃える
+
+インストーラは `fd` と `delta` のバージョンを定義したファイルを `~/.config/mise/conf.d/` にリンクします。mise が入っていれば次のコマンドで導入できます。
+
+```sh
+mise install fd delta
+```
+
+`fzf` や `batcat`、`eza` は既存のパッケージを使えます。Node のバージョンは各プロジェクトの `mise.toml`、pnpm のバージョンは `package.json` の `packageManager` で管理できます。
+
 ## 依存ツールの目安
 
 すべて必須ではありません。インストール済みのものだけ読み込みます。
 
 - shell: `bash`, `zsh`
-- shell tools: `atuin`, `mise`, `zoxide`, `direnv`
-- CLI replacements: `eza`, `batcat`, `rg`, `fdfind`, `btm`, `nvim`
+- シェル補助ツールは `atuin`、`mise`、`zoxide`、`direnv`、`fzf`
+- CLI ツールは `eza`、`bat` または `batcat`、`rg`、`fd` または `fdfind`、`btm`、`delta`、`nvim`
 - runtimes: `pyenv`, `pyenv-virtualenv`, `nvm`, `cargo`
 - development: `gh`, `ros-jazzy`, `colcon-argcomplete`
 
