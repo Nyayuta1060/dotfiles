@@ -6,6 +6,8 @@ backup_suffix=".dotfiles-backup-$(date +%Y%m%d%H%M%S)"
 dry_run=false
 force=false
 backup=true
+only_group=""
+group_found=false
 
 usage() {
   cat <<'EOF'
@@ -13,6 +15,7 @@ Usage: ./install.sh [options]
 
 Options:
   -n, --dry-run    Show planned changes without creating links
+      --only GROUP Install one group: shell, git, ghostty, zed, micro, atuin, fcitx5
   -f, --force      Allow replacing existing files when --no-backup is used
       --no-backup  Do not create .dotfiles-backup-* files before replacing
   -h, --help       Show this help
@@ -23,6 +26,15 @@ while (($#)); do
   case "$1" in
     -n|--dry-run)
       dry_run=true
+      ;;
+    --only)
+      if (($# < 2)) || [[ -z "$2" || "$2" == -* ]]; then
+        echo "Missing group for --only" >&2
+        usage >&2
+        exit 1
+      fi
+      only_group="$2"
+      shift
       ;;
     -f|--force)
       force=true
@@ -48,8 +60,19 @@ log() {
 }
 
 link_file() {
-  local source="$1"
-  local target="$2"
+  local group="$1"
+  local source="$2"
+  local target="$3"
+
+  if [[ -n "$only_group" && "$group" != "$only_group" ]]; then
+    return 0
+  fi
+  group_found=true
+
+  if [[ ! -f "$source" ]]; then
+    log "error missing source file: $source" >&2
+    return 1
+  fi
 
   if [[ -L "$target" && "$(readlink "$target")" == "$source" ]]; then
     log "skip  $target"
@@ -86,16 +109,22 @@ link_file() {
 
 config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
 
-link_file "$repo_dir/home/zshrc" "$HOME/.zshrc"
-link_file "$repo_dir/home/bashrc" "$HOME/.bashrc"
-link_file "$repo_dir/home/profile" "$HOME/.profile"
-link_file "$repo_dir/home/gitconfig" "$HOME/.gitconfig"
-link_file "$repo_dir/home/gitignore_global" "$HOME/.gitignore_global"
-link_file "$repo_dir/home/shell/common.sh" "$config_home/shell/common.sh"
+link_file shell "$repo_dir/home/zshrc" "$HOME/.zshrc"
+link_file shell "$repo_dir/home/bashrc" "$HOME/.bashrc"
+link_file shell "$repo_dir/home/profile" "$HOME/.profile"
+link_file git "$repo_dir/home/gitconfig" "$HOME/.gitconfig"
+link_file git "$repo_dir/home/gitignore_global" "$HOME/.gitignore_global"
+link_file shell "$repo_dir/home/shell/common.sh" "$config_home/shell/common.sh"
 
-link_file "$repo_dir/config/ghostty/config" "$config_home/ghostty/config"
-link_file "$repo_dir/config/zed/settings.json" "$config_home/zed/settings.json"
-link_file "$repo_dir/config/micro/settings.json" "$config_home/micro/settings.json"
-link_file "$repo_dir/config/atuin/config.toml" "$config_home/atuin/config.toml"
-link_file "$repo_dir/config/fcitx5/config" "$config_home/fcitx5/config"
-link_file "$repo_dir/config/fcitx5/profile" "$config_home/fcitx5/profile"
+link_file ghostty "$repo_dir/config/ghostty/config" "$config_home/ghostty/config"
+link_file zed "$repo_dir/config/zed/settings.json" "$config_home/zed/settings.json"
+link_file micro "$repo_dir/config/micro/settings.json" "$config_home/micro/settings.json"
+link_file atuin "$repo_dir/config/atuin/config.toml" "$config_home/atuin/config.toml"
+link_file fcitx5 "$repo_dir/config/fcitx5/config" "$config_home/fcitx5/config"
+link_file fcitx5 "$repo_dir/config/fcitx5/profile" "$config_home/fcitx5/profile"
+
+if ! $group_found; then
+  log "error unknown install group: $only_group" >&2
+  usage >&2
+  exit 1
+fi

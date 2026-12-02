@@ -24,6 +24,14 @@
 ./install.sh --force --no-backup
 ```
 
+`--only` を使うと、指定したグループだけをインストールできます。
+対象の一覧は `./install.sh --help` で確認できます。
+
+```sh
+./install.sh --only ghostty --dry-run
+./install.sh --only ghostty
+```
+
 ## ローカル設定
 
 マシン固有の設定は dotfiles に直接書かず、以下のローカルファイルに分離します。
