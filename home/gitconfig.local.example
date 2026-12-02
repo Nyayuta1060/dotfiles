@@ -1,0 +1,5 @@
+# Copy to ~/.gitconfig.local and uncomment the settings you need.
+
+# [user]
+#     name = Your Name
+#     email = you@example.com

@@ -27,3 +27,6 @@ TransportSecurity
 **/*.db
 **/*.sqlite
 **/*.sqlite3
+
+# Machine-specific Ghostty overrides
+/config/ghostty/config.local

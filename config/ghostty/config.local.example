@@ -1,0 +1,3 @@
+# Uncomment both lines if Ghostty should launch the Linuxbrew zsh.
+# command = /home/linuxbrew/.linuxbrew/bin/zsh
+# shell-integration = zsh

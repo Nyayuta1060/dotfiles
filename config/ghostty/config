@@ -30,10 +30,11 @@ resize-overlay = never
 gtk-titlebar-style = tabs
 gtk-toolbar-style = flat
 gtk-wide-tabs = false
+unfocused-split-opacity = 0.85
 
 # History, links, clipboard, and safer paste behavior.
 scrollback-limit = 50000000
-scroll-to-bottom = keystroke,output
+scroll-to-bottom = keystroke,no-output
 link-url = true
 link-previews = true
 copy-on-select = true
@@ -42,8 +43,7 @@ clipboard-paste-protection = true
 clipboard-paste-bracketed-safe = true
 
 # Shell integration and useful long-running command notifications.
-command = /home/linuxbrew/.linuxbrew/bin/zsh
-shell-integration = zsh
+shell-integration = detect
 shell-integration-features = cursor,title,no-sudo,no-ssh-env,no-ssh-terminfo,path
 notify-on-command-finish = unfocused
 notify-on-command-finish-action = no-bell,notify
@@ -68,3 +68,6 @@ keybind = ctrl+alt+shift+j=resize_split:down,10
 keybind = ctrl+alt+shift+k=resize_split:up,10
 keybind = ctrl+alt+shift+l=resize_split:right,10
 keybind = ctrl+alt+equal=equalize_splits
+
+# Optional overrides such as the shell executable on this machine.
+config-file = ?config.local
