@@ -30,10 +30,11 @@ resize-overlay = never
 gtk-titlebar-style = tabs
 gtk-toolbar-style = flat
 gtk-wide-tabs = false
+unfocused-split-opacity = 0.85
 
 # History, links, clipboard, and safer paste behavior.
 scrollback-limit = 50000000
-scroll-to-bottom = keystroke,output
+scroll-to-bottom = keystroke,no-output
 link-url = true
 link-previews = true
 copy-on-select = true
