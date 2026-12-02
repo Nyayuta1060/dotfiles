@@ -32,6 +32,12 @@
 - `~/.gitconfig.local`: Git のローカル設定
 - `~/.gitignore_global`: OS、エディタ、一時ファイルなどの共通 ignore
 
+Ghostty は設定ディレクトリの `config.local` を任意で読み込みます。
+既存の設定で起動シェルを指定している場合は、リンクに切り替える前に
+`command` と `shell-integration` の値を `config.local` に移してください。
+Linuxbrew の zsh を使う場合は、[サンプル](config/ghostty/config.local.example) の
+2 行を使えます。
+
 ## 依存ツールの目安
 
 すべて必須ではありません。インストール済みのものだけ読み込みます。

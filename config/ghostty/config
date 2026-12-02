@@ -67,3 +67,6 @@ keybind = ctrl+alt+shift+j=resize_split:down,10
 keybind = ctrl+alt+shift+k=resize_split:up,10
 keybind = ctrl+alt+shift+l=resize_split:right,10
 keybind = ctrl+alt+equal=equalize_splits
+
+# Optional overrides such as the shell executable on this machine.
+config-file = ?config.local
