@@ -38,4 +38,5 @@
 	last = log -1 --stat
 	unstage = restore --staged
 [include]
+	path = .gitconfig.dotfiles
 	path = ~/.gitconfig.local

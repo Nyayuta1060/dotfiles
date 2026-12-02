@@ -15,7 +15,8 @@ Usage: ./install.sh [options]
 
 Options:
   -n, --dry-run    Show planned changes without creating links
-      --only GROUP Install one group: shell, git, ghostty, zed, micro, atuin, fcitx5
+      --only GROUP Install one group: shell, git, mise, ghostty, zed, micro,
+                   nvim, atuin, fcitx5
   -f, --force      Allow replacing existing files when --no-backup is used
       --no-backup  Do not create .dotfiles-backup-* files before replacing
   -h, --help       Show this help
@@ -69,8 +70,8 @@ link_file() {
   fi
   group_found=true
 
-  if [[ ! -f "$source" ]]; then
-    log "error missing source file: $source" >&2
+  if [[ ! -e "$source" ]]; then
+    log "error missing source: $source" >&2
     return 1
   fi
 
@@ -113,12 +114,16 @@ link_file shell "$repo_dir/home/zshrc" "$HOME/.zshrc"
 link_file shell "$repo_dir/home/bashrc" "$HOME/.bashrc"
 link_file shell "$repo_dir/home/profile" "$HOME/.profile"
 link_file git "$repo_dir/home/gitconfig" "$HOME/.gitconfig"
+link_file git "$repo_dir/config/git/dotfiles.gitconfig" "$HOME/.gitconfig.dotfiles"
 link_file git "$repo_dir/home/gitignore_global" "$HOME/.gitignore_global"
 link_file shell "$repo_dir/home/shell/common.sh" "$config_home/shell/common.sh"
+link_file shell "$repo_dir/home/shell/fzf.zsh" "$config_home/shell/fzf.zsh"
 
+link_file mise "$repo_dir/config/mise/conf.d/dotfiles-cli.toml" "$config_home/mise/conf.d/dotfiles-cli.toml"
 link_file ghostty "$repo_dir/config/ghostty/config" "$config_home/ghostty/config"
 link_file zed "$repo_dir/config/zed/settings.json" "$config_home/zed/settings.json"
 link_file micro "$repo_dir/config/micro/settings.json" "$config_home/micro/settings.json"
+link_file nvim "$repo_dir/config/nvim" "$config_home/nvim"
 link_file atuin "$repo_dir/config/atuin/config.toml" "$config_home/atuin/config.toml"
 link_file fcitx5 "$repo_dir/config/fcitx5/config" "$config_home/fcitx5/config"
 link_file fcitx5 "$repo_dir/config/fcitx5/profile" "$config_home/fcitx5/profile"
