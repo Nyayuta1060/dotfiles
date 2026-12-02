@@ -37,9 +37,10 @@
 
 マシン固有の設定は dotfiles に直接書かず、以下のローカルファイルに分離します。
 
-- `~/.shell_local`: shell 用の PATH、環境変数、alias など
-- `~/.gitconfig.local`: Git のローカル設定
-- `~/.gitignore_global`: OS、エディタ、一時ファイルなどの共通 ignore
+- `~/.shell_local` は PATH や環境変数を調整するときに使います。[サンプル](home/shell_local.example)
+- `~/.gitconfig.local` は Git の名前やメールアドレスを上書きするときに使います。[サンプル](home/gitconfig.local.example)
+
+必要なサンプルをホームディレクトリの対応する名前にコピーして、使う行のコメントを外します。
 
 Ghostty は設定ディレクトリの `config.local` を任意で読み込みます。
 既存の設定で起動シェルを指定している場合は、リンクに切り替える前に

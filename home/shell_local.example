@@ -1,0 +1,6 @@
+# Copy to ~/.shell_local and uncomment only the settings you need.
+
+# path_prepend "$HOME/tools/bin"
+# export GOOGLE_CLOUD_PROJECT="your-project-id"
+# export STM32_PRG_PATH="$HOME/tools/STM32CubeProgrammer/bin"
+# export STM32CubeMX_PATH="$HOME/tools/STM32CubeMX"
