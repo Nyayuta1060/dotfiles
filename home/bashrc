@@ -25,8 +25,8 @@ if command -v atuin >/dev/null 2>&1; then
   eval "$(atuin init bash)"
 fi
 
-if [ -x "$HOME/.local/bin/mise" ]; then
-  eval "$("$HOME/.local/bin/mise" activate bash)"
+if command -v mise >/dev/null 2>&1; then
+  eval "$(mise activate bash)"
 fi
 
 command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init bash)"

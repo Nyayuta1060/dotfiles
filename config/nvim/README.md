@@ -40,4 +40,4 @@ This configuration is managed from `~/workspace/dotfiles/config/nvim` and linked
 ## Runtime
 
 - This config expects Neovim 0.12 or newer.
-- Neovim is installed locally at `~/.local/opt/nvim-linux-x86_64` and exposed as `~/.local/bin/nvim`.
+- On Ubuntu 26.04, `./bootstrap.sh` in the dotfiles repository installs Neovim, the Tree-sitter CLI, and Tinymist through mise.

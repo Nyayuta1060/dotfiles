@@ -16,6 +16,10 @@ printf '[tools]\nnode = "24"\n' > "$test_dir/original-mise.toml"
 cp "$test_dir/original-mise.toml" "$XDG_CONFIG_HOME/mise/config.toml"
 
 bash "$repo_dir/install.sh" --dry-run > /dev/null
+bootstrap_plan="$(bash "$repo_dir/bootstrap.sh" --dry-run)"
+[[ "$bootstrap_plan" == *'sudo apt-get install -y '*ghostty* ]]
+[[ "$bootstrap_plan" == *'Install tools from '*dotfiles-cli.toml* ]]
+[[ "$bootstrap_plan" == *"$XDG_CONFIG_HOME/ghostty/config"* ]]
 [[ ! -L "$HOME/.zshrc" && ! -e "$XDG_CONFIG_HOME/mise/conf.d" ]]
 cmp "$test_dir/original-zshrc" "$HOME/.zshrc"
 

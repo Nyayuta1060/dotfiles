@@ -12,6 +12,8 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Check installer syntax
-        run: bash -n install.sh
+        run: |
+          bash -n install.sh
+          bash -n bootstrap.sh
       - name: Check dry run, backup, and repeat install
         run: bash tests/install.sh

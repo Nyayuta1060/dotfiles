@@ -9,16 +9,44 @@
 - `home/gitignore_global`: Git のグローバル ignore 設定
 - `config/`: `$XDG_CONFIG_HOME`、通常は `~/.config` 配下に置く設定
 - `install.sh`: 管理対象ファイルをホームディレクトリへシンボリックリンクするスクリプト
+- `bootstrap.sh` は Ubuntu 26.04 のパッケージ導入と設定のリンクをまとめて実行します
 - `check.sh`: シェル設定、リンク元、Ghostty 設定を検証するスクリプト
 - Neovim: `config/nvim/` を編集すると `~/.config/nvim` に反映されます
 - `prompts/`: AI assistant 用の汎用プロンプト、作業方針、質問票
 
 ## 使い方
 
+### Ubuntu 26.04 Desktop にまとめてセットアップ
+
+clone 済みなら、リポジトリ内で次のコマンドを実行します。
+
+```sh
+./bootstrap.sh
+```
+
+Git のない新規マシンでは、clone からまとめて実行できます。
+
+```sh
+sudo apt-get update && sudo apt-get install -y git ca-certificates && git clone https://github.com/Nyayuta1060/dotfiles.git "$HOME/dotfiles" && "$HOME/dotfiles/bootstrap.sh"
+```
+
+Zsh、Starship、eza、Ghostty、Fcitx5 と Mozc、日本語フォントなどを apt で導入します。
+Neovim や Typst の補助ツールは mise で揃え、Zed は未導入なら公式インストーラを実行します。
+パッケージ導入時には sudo のパスワードを求められることがあります。
+導入するパッケージとリンク先は `./bootstrap.sh --dry-run` で確認できます。
+
+Ghostty の設定が初めて作られるときは、Ghostty の起動シェルを Zsh に設定します。
+すでに Ghostty を使っていて `config.local` がなければ、既存の起動シェルとシェル統合の指定をそこに引き継ぎます。
+Ubuntu のログインシェルや入力メソッドの選択、GitHub などのログイン、ROS やプロジェクトごとのランタイムは必要に応じて設定します。
+Neovim のプラグインは初回起動時に取得します。
+
+### 設定ファイルだけをリンク
+
 ```sh
 ./install.sh
 ```
 
+このコマンドはパッケージを入れません。ツールがなくても設定はリンクされ、シェルの初期化は利用できるツールに合わせて行われます。
 既存ファイルがある場合は、上書きせずに `.dotfiles-backup-YYYYmmddHHMMSS` を付けて退避します。
 
 ```sh
@@ -58,7 +86,7 @@ Git は `zdiff3` でコンフリクトの共通祖先を表示します。`delta
 
 ## mise で CLI を揃える
 
-インストーラは `fd` と `delta` のバージョンを定義したファイルを `~/.config/mise/conf.d/` にリンクします。mise が入っていれば次のコマンドで導入できます。
+インストーラは `fd`、`delta`、Neovim、Tree-sitter CLI、Tinymist のバージョンを定義したファイルを `~/.config/mise/conf.d/` にリンクします。そのうち `fd` と `delta` だけ導入する場合は次のコマンドを実行します。
 
 ```sh
 mise install fd delta

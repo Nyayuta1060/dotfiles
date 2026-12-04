@@ -4,7 +4,7 @@ set -euo pipefail
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$repo_dir"
 
-for file in check.sh install.sh home/bashrc home/shell/common.sh; do
+for file in check.sh bootstrap.sh install.sh home/bashrc home/shell/common.sh; do
   bash -n "$file"
 done
 sh -n home/profile

@@ -32,6 +32,8 @@ fzf_shell_config="${XDG_CONFIG_HOME:-$HOME/.config}/shell/fzf.zsh"
 [[ -r "$fzf_shell_config" ]] && source "$fzf_shell_config"
 unset fzf_shell_config
 
+zsh_autosuggestions=/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
+zsh_syntax_highlighting=/usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 if [[ -n "$homebrew_prefix" ]]; then
   # fzf-tab must load after compinit and before widget-wrapping plugins.
   if (( $+commands[fzf] )) && [[ -f "$homebrew_prefix/opt/zinit/zinit.zsh" ]]; then
@@ -40,9 +42,16 @@ if [[ -n "$homebrew_prefix" ]]; then
   fi
 
   if [[ -f "$homebrew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
-    source "$homebrew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-    ZSH_AUTOSUGGEST_STRATEGY=(history completion)
+    zsh_autosuggestions="$homebrew_prefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
   fi
+  if [[ -f "$homebrew_prefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
+    zsh_syntax_highlighting="$homebrew_prefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+  fi
+fi
+
+if [[ -f "$zsh_autosuggestions" ]]; then
+  source "$zsh_autosuggestions"
+  ZSH_AUTOSUGGEST_STRATEGY=(history completion)
 fi
 
 # Atuin intentionally loads after fzf so Ctrl-R uses Atuin's richer history.
@@ -58,9 +67,9 @@ if command -v starship >/dev/null 2>&1; then
 fi
 
 # Keep syntax highlighting last so it can wrap all previously defined widgets.
-if [[ -n ${homebrew_prefix:-} && -f "$homebrew_prefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
-  source "$homebrew_prefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+if [[ -f "$zsh_syntax_highlighting" ]]; then
+  source "$zsh_syntax_highlighting"
 fi
-unset homebrew_prefix
+unset homebrew_prefix zsh_autosuggestions zsh_syntax_highlighting
 
 alias timg="timg -pk -U"
