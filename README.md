@@ -36,7 +36,9 @@ Neovim や Typst の補助ツールは mise で揃え、Zed は未導入なら�
 導入するパッケージとリンク先は `./bootstrap.sh --dry-run` で確認できます。
 
 Ghostty の起動シェルとシェル統合が未指定なら、Ghostty で Zsh を使う設定を作ります。
-すでに指定がある場合は、その設定を `config.local` に引き継ぎます。`config.local` がすでにある場合はそのファイルを使います。
+すでに指定がある場合は、その設定を `config.local` に引き継ぎます。
+旧版が作った `command = /bin/bash` の1行だけの `config.local` は、`./bootstrap.sh` の再実行で退避して Zsh 設定に切り替えます。
+ほかの内容を含む `config.local` はそのファイルを使います。
 Ubuntu のログインシェルや入力メソッドの選択、GitHub などのログイン、ROS やプロジェクトごとのランタイムは必要に応じて設定します。
 Neovim のプラグインは初回起動時に取得します。
 

@@ -79,7 +79,21 @@ fi
 
 ghostty_dir="$config_home/ghostty"
 ghostty_local="$ghostty_dir/config.local"
-if [[ ! -e "$ghostty_local" && ! -L "$ghostty_local" ]]; then
+ghostty_zsh=$'command = direct:/usr/bin/zsh\nshell-integration = zsh'
+if [[ -f "$ghostty_local" && ! -L "$ghostty_local" ]] &&
+  cmp -s "$ghostty_local" <(printf '%s\n' 'command = /bin/bash'); then
+  # Older bootstrap versions could save the system's default Bash as a local setting.
+  (
+    replacement="$(mktemp "$ghostty_local.tmp.XXXXXXXX")"
+    trap 'rm -f -- "$replacement"' EXIT
+    printf '%s\n' "$ghostty_zsh" > "$replacement"
+
+    backup_path="$(mktemp "$ghostty_local.dotfiles-backup-$(date +%Y%m%d%H%M%S).XXXXXXXX")"
+    cp -p -- "$ghostty_local" "$backup_path"
+    mv -fT -- "$replacement" "$ghostty_local"
+    printf 'backup %s\nupdated %s to use Zsh\n' "$backup_path" "$ghostty_local"
+  )
+elif [[ ! -e "$ghostty_local" && ! -L "$ghostty_local" ]]; then
   shell_overrides=""
   if [[ -e "$ghostty_dir/config" || -e "$ghostty_dir/config.ghostty" ]]; then
     # Ghostty otherwise reports the shell from SHELL even when no command is configured.
@@ -87,14 +101,11 @@ if [[ ! -e "$ghostty_local" && ! -L "$ghostty_local" ]]; then
       sed -n '/^command = [[:space:]]*$/d; /^command = /p; /^shell-integration = /p')"
   fi
 
-  if [[ -z "$shell_overrides" ]]; then
-    shell_overrides=$'command = direct:/usr/bin/zsh\nshell-integration = zsh'
-  fi
-
   mkdir -p "$ghostty_dir"
   (
     set -o noclobber
-    printf '%s\n' "$shell_overrides" > "$ghostty_local"
+    printf '%s\n' '# Local shell settings created by dotfiles bootstrap.' \
+      "${shell_overrides:-$ghostty_zsh}" > "$ghostty_local"
   )
 fi
 
