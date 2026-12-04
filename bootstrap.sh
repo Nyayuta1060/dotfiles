@@ -80,19 +80,22 @@ fi
 ghostty_dir="$config_home/ghostty"
 ghostty_local="$ghostty_dir/config.local"
 if [[ ! -e "$ghostty_local" && ! -L "$ghostty_local" ]]; then
+  shell_overrides=""
   if [[ -e "$ghostty_dir/config" || -e "$ghostty_dir/config.ghostty" ]]; then
-    shell_overrides="$(ghostty +show-config | sed -n '/^command = /p; /^shell-integration = /p')"
-  else
+    # Ghostty otherwise reports the shell from SHELL even when no command is configured.
+    shell_overrides="$(SHELL= ghostty +show-config |
+      sed -n '/^command = [[:space:]]*$/d; /^command = /p; /^shell-integration = /p')"
+  fi
+
+  if [[ -z "$shell_overrides" ]]; then
     shell_overrides=$'command = direct:/usr/bin/zsh\nshell-integration = zsh'
   fi
 
-  if [[ -n "$shell_overrides" ]]; then
-    mkdir -p "$ghostty_dir"
-    (
-      set -o noclobber
-      printf '%s\n' "$shell_overrides" > "$ghostty_local"
-    )
-  fi
+  mkdir -p "$ghostty_dir"
+  (
+    set -o noclobber
+    printf '%s\n' "$shell_overrides" > "$ghostty_local"
+  )
 fi
 
 "$repo_dir/install.sh"
