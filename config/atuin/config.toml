@@ -1,5 +1,6 @@
 enter_accept = true
-search_mode = "daemon-fuzzy"
+# Ubuntu's Atuin 18.8 package predates daemon-fuzzy.
+search_mode = "fuzzy"
 style = "compact"
 inline_height = 20
 secrets_filter = true
