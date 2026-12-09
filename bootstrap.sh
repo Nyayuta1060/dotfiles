@@ -111,4 +111,10 @@ fi
 
 "$repo_dir/install.sh"
 
+if systemctl --user reload app-com.mitchellh.ghostty.service 2>/dev/null; then
+  printf '%s\n' 'Ghostty configuration reloaded.'
+else
+  printf '%s\n' 'If Ghostty is open, reload its configuration with Ctrl+Shift+, before opening a new tab.'
+fi
+
 printf '%s\n' 'Bootstrap complete. Open a new terminal to load the shell configuration.'

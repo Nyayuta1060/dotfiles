@@ -39,6 +39,8 @@ Ghostty の起動シェルとシェル統合が未指定なら、Ghostty で Zsh
 すでに指定がある場合は、その設定を `config.local` に引き継ぎます。
 旧版が作った `command = /bin/bash` の1行だけの `config.local` は、`./bootstrap.sh` の再実行で退避して Zsh 設定に切り替えます。
 ほかの内容を含む `config.local` はそのファイルを使います。
+Ghostty のユーザーサービスが動いていれば、bootstrap の最後に設定の再読み込みを依頼します。
+手動で起動した Ghostty では、`Ctrl+Shift+,` で設定を再読み込みしてから新しいタブを開いてください。
 Ubuntu のログインシェルや入力メソッドの選択、GitHub などのログイン、ROS やプロジェクトごとのランタイムは必要に応じて設定します。
 Neovim のプラグインは初回起動時に取得します。
 
