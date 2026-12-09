@@ -98,6 +98,8 @@ zsh の `Ctrl-T` でファイルやディレクトリをプレビューしなが
 
 Git は `zdiff3` でコンフリクトの共通祖先を表示します。`delta` があれば差分の表示に使い、なければ通常のページャーに戻ります。既存の `~/.gitconfig` から共通設定だけ読み込む場合は、`config/git/dotfiles.gitconfig` を `~/.gitconfig.dotfiles` にリンクして `git config --global --add include.path .gitconfig.dotfiles` を１回実行します。
 
+`git fetch` は削除済みブランチのリモート追跡参照を整理します。`git pull` は現在のブランチをそのまま先に進められる場合に更新します。エディタでコミットメッセージを書くときは、ステージした差分を確認できます。
+
 Git リポジトリ内で `lazygit` を実行すると、差分を確認しながら行単位でステージできます。
 
 ## mise で CLI を揃える

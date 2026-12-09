@@ -18,8 +18,6 @@
 	excludesFile = ~/.gitignore_global
 [diff]
 	colorMoved = default
-[fetch]
-	prune = true
 [branch]
 	sort = -committerdate
 [tag]

@@ -35,6 +35,9 @@ cmp "$test_dir/original-zshrc" "${backups[0]}"
 [[ "$(readlink "$XDG_CONFIG_HOME/mise/conf.d/dotfiles-cli.toml")" == "$repo_dir/config/mise/conf.d/dotfiles-cli.toml" ]]
 [[ "$(readlink "$XDG_CONFIG_HOME/starship.toml")" == "$repo_dir/config/starship.toml" ]]
 [[ "$(git config --global --includes --get merge.conflictStyle)" == zdiff3 ]]
+[[ "$(git config --global --includes --get fetch.prune)" == true ]]
+[[ "$(git config --global --includes --get pull.ff)" == only ]]
+[[ "$(git config --global --includes --get commit.verbose)" == true ]]
 
 second_run="$(bash "$repo_dir/install.sh")"
 [[ "$(grep -c '^link ' <<< "$first_run")" == "$(grep -c '^skip ' <<< "$second_run")" ]]

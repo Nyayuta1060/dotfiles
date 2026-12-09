@@ -1,3 +1,9 @@
+[commit]
+	verbose = true
+[fetch]
+	prune = true
+[pull]
+	ff = only
 [merge]
 	conflictStyle = zdiff3
 [core]
