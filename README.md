@@ -30,7 +30,7 @@ Git のない新規マシンでは、clone からまとめて実行できます�
 sudo apt-get update && sudo apt-get install -y git ca-certificates && git clone https://github.com/Nyayuta1060/dotfiles.git "$HOME/dotfiles" && "$HOME/dotfiles/bootstrap.sh"
 ```
 
-Zsh、Starship、eza、Ghostty、Fcitx5 と Mozc、日本語フォントなどを apt で導入します。
+Zsh、Starship、eza、lazygit、Ghostty、Fcitx5 と Mozc、日本語フォントなどを apt で導入します。
 Neovim や Typst の補助ツールは mise で揃え、Zed は未導入なら公式インストーラを実行します。
 パッケージ導入時には sudo のパスワードを求められることがあります。
 導入するパッケージとリンク先は `./bootstrap.sh --dry-run` で確認できます。
@@ -82,11 +82,18 @@ Ghostty は設定ディレクトリの `config.local` を任意で読み込み�
 Linuxbrew の zsh を使う場合は、[サンプル](config/ghostty/config.local.example) の
 2 行を使えます。
 
+## Starship のプロンプト
+
+`./install.sh --only starship` でプロンプトの設定だけを反映できます。
+ホスト名は SSH 接続中だけ表示し、5 秒以上かかったコマンドの実行時間を表示します。
+
 ## fzf と Git
 
 zsh の `Ctrl-T` でファイルやディレクトリをプレビューしながらコマンド行に挿入し、`Alt-C` でディレクトリを選んで移動します。`fd` または Ubuntu の `fdfind` があれば `.git` を除いて候補を探し、どちらもなければ fzf 標準の検索を使います。`Ctrl-R` は Atuin が入っていれば Atuin で履歴を検索します。
 
 Git は `zdiff3` でコンフリクトの共通祖先を表示します。`delta` があれば差分の表示に使い、なければ通常のページャーに戻ります。既存の `~/.gitconfig` から共通設定だけ読み込む場合は、`config/git/dotfiles.gitconfig` を `~/.gitconfig.dotfiles` にリンクして `git config --global --add include.path .gitconfig.dotfiles` を１回実行します。
+
+Git リポジトリ内で `lazygit` を実行すると、差分を確認しながら行単位でステージできます。
 
 ## mise で CLI を揃える
 

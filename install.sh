@@ -15,8 +15,8 @@ Usage: ./install.sh [options]
 
 Options:
   -n, --dry-run    Show planned changes without creating links
-      --only GROUP Install one group: shell, git, mise, ghostty, zed, micro,
-                   nvim, atuin, fcitx5
+      --only GROUP Install one group: shell, git, mise, starship, ghostty,
+                   zed, micro, nvim, atuin, fcitx5
   -f, --force      Allow replacing existing files when --no-backup is used
       --no-backup  Do not create .dotfiles-backup-* files before replacing
   -h, --help       Show this help
@@ -120,6 +120,7 @@ link_file shell "$repo_dir/home/shell/common.sh" "$config_home/shell/common.sh"
 link_file shell "$repo_dir/home/shell/fzf.zsh" "$config_home/shell/fzf.zsh"
 
 link_file mise "$repo_dir/config/mise/conf.d/dotfiles-cli.toml" "$config_home/mise/conf.d/dotfiles-cli.toml"
+link_file starship "$repo_dir/config/starship.toml" "$config_home/starship.toml"
 link_file ghostty "$repo_dir/config/ghostty/config" "$config_home/ghostty/config"
 link_file zed "$repo_dir/config/zed/settings.json" "$config_home/zed/settings.json"
 link_file micro "$repo_dir/config/micro/settings.json" "$config_home/micro/settings.json"

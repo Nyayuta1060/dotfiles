@@ -18,8 +18,11 @@ cp "$test_dir/original-mise.toml" "$XDG_CONFIG_HOME/mise/config.toml"
 bash "$repo_dir/install.sh" --dry-run > /dev/null
 bootstrap_plan="$(bash "$repo_dir/bootstrap.sh" --dry-run)"
 [[ "$bootstrap_plan" == *'sudo apt-get install -y '*ghostty* ]]
+[[ "$bootstrap_plan" == *' lazygit '* ]]
 [[ "$bootstrap_plan" == *'Install tools from '*dotfiles-cli.toml* ]]
 [[ "$bootstrap_plan" == *"$XDG_CONFIG_HOME/ghostty/config"* ]]
+starship_plan="$(bash "$repo_dir/install.sh" --only starship --dry-run)"
+[[ "$starship_plan" == "link  $XDG_CONFIG_HOME/starship.toml -> $repo_dir/config/starship.toml" ]]
 [[ ! -L "$HOME/.zshrc" && ! -e "$XDG_CONFIG_HOME/mise/conf.d" ]]
 cmp "$test_dir/original-zshrc" "$HOME/.zshrc"
 
@@ -30,6 +33,7 @@ cmp "$test_dir/original-zshrc" "${backups[0]}"
 [[ "$(readlink "$HOME/.zshrc")" == "$repo_dir/home/zshrc" ]]
 [[ "$(readlink "$XDG_CONFIG_HOME/shell/fzf.zsh")" == "$repo_dir/home/shell/fzf.zsh" ]]
 [[ "$(readlink "$XDG_CONFIG_HOME/mise/conf.d/dotfiles-cli.toml")" == "$repo_dir/config/mise/conf.d/dotfiles-cli.toml" ]]
+[[ "$(readlink "$XDG_CONFIG_HOME/starship.toml")" == "$repo_dir/config/starship.toml" ]]
 [[ "$(git config --global --includes --get merge.conflictStyle)" == zdiff3 ]]
 
 second_run="$(bash "$repo_dir/install.sh")"

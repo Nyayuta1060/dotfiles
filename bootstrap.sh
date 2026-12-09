@@ -6,7 +6,7 @@ config_home="${XDG_CONFIG_HOME:-$HOME/.config}"
 mise_manifest="$repo_dir/config/mise/conf.d/dotfiles-cli.toml"
 apt_packages=(
   bat build-essential ca-certificates curl direnv eza fcitx5 fcitx5-mozc
-  fonts-jetbrains-mono fonts-noto-cjk fzf gh ghostty git less libvulkan1
+  fonts-jetbrains-mono fonts-noto-cjk fzf gh ghostty git lazygit less libvulkan1
   micro ripgrep starship atuin unzip wl-clipboard xclip xz-utils zoxide zsh
   zsh-autosuggestions zsh-syntax-highlighting
 )

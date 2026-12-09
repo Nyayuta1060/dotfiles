@@ -63,6 +63,10 @@ command -v zoxide >/dev/null 2>&1 && eval "$(zoxide init zsh)"
 command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)"
 
 if command -v starship >/dev/null 2>&1; then
+  # Starship uses ~/.config by default even with a custom XDG config directory.
+  if [[ -n ${XDG_CONFIG_HOME:-} && -z ${STARSHIP_CONFIG:-} && -f "$XDG_CONFIG_HOME/starship.toml" ]]; then
+    export STARSHIP_CONFIG="$XDG_CONFIG_HOME/starship.toml"
+  fi
   eval "$(starship init zsh)"
 fi
 
