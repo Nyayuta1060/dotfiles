@@ -16,6 +16,30 @@ path_append() {
   esac
 }
 
+up() {
+  local levels="${1-1}"
+  local destination="$PWD"
+  local climbed=0
+
+  case "$levels" in
+    *[!0-9]*) levels="" ;;
+  esac
+  # Strip leading zeroes so the requested count can be compared as a string.
+  levels="${levels#"${levels%%[!0]*}"}"
+  if [ "$#" -gt 1 ] || [ -z "$levels" ]; then
+    printf '%s\n' 'Usage: up [positive number of levels]' >&2
+    return 2
+  fi
+
+  while [ "$climbed" != "$levels" ] && [ "$destination" != / ]; do
+    destination="${destination%/*}"
+    destination="${destination:-/}"
+    climbed=$((climbed + 1))
+  done
+
+  cd -- "$destination"
+}
+
 path_prepend "$HOME/bin"
 path_prepend "$HOME/.local/bin"
 path_prepend "$HOME/.progate/bin"
