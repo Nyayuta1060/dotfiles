@@ -4,6 +4,8 @@ set -euo pipefail
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 backup_suffix=".dotfiles-backup-$(date +%Y%m%d%H%M%S)"
 dry_run=false
+check_links=false
+link_errors=false
 force=false
 backup=true
 only_group=""
@@ -15,6 +17,7 @@ Usage: ./install.sh [options]
 
 Options:
   -n, --dry-run    Show planned changes without creating links
+      --check-links  Verify that installed links point to this checkout
       --only GROUP Install one group: shell, git, mise, starship, ghostty,
                    zed, micro, nvim, atuin, fcitx5
   -f, --force      Allow replacing existing files when --no-backup is used
@@ -27,6 +30,9 @@ while (($#)); do
   case "$1" in
     -n|--dry-run)
       dry_run=true
+      ;;
+    --check-links)
+      check_links=true
       ;;
     --only)
       if (($# < 2)) || [[ -z "$2" || "$2" == -* ]]; then
@@ -69,6 +75,17 @@ link_file() {
     return 0
   fi
   group_found=true
+
+  if $check_links; then
+    if [[ -e "$source" && -L "$target" && -e "$target" &&
+          "$(readlink -f -- "$target")" == "$(readlink -f -- "$source")" ]]; then
+      log "ok    $target -> $source"
+    else
+      log "error $target (expected a link to $source)" >&2
+      link_errors=true
+    fi
+    return 0
+  fi
 
   if [[ ! -e "$source" ]]; then
     log "error missing source: $source" >&2
@@ -132,5 +149,9 @@ link_file fcitx5 "$repo_dir/config/fcitx5/profile" "$config_home/fcitx5/profile"
 if ! $group_found; then
   log "error unknown install group: $only_group" >&2
   usage >&2
+  exit 1
+fi
+
+if $link_errors; then
   exit 1
 fi
