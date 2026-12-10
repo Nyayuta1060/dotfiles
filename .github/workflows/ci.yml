@@ -15,6 +15,7 @@ jobs:
         run: |
           bash -n install.sh
           bash -n bootstrap.sh
+          bash -n setup-latex.sh
       - name: Check dry run, backup, and repeat install
         run: bash tests/install.sh
       - name: Check Ghostty setup, migration, and reload during bootstrap

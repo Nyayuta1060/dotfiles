@@ -10,6 +10,7 @@
 - `config/`: `$XDG_CONFIG_HOME`、通常は `~/.config` 配下に置く設定
 - `install.sh`: 管理対象ファイルをホームディレクトリへシンボリックリンクするスクリプト
 - `bootstrap.sh` は Ubuntu 26.04 のパッケージ導入と設定のリンクをまとめて実行します
+- `setup-latex.sh` と `templates/latex-ja/` は LaTeX が必要なときに使います
 - `check.sh`: シェル設定、リンク元、Ghostty 設定を検証するスクリプト
 - Neovim: `config/nvim/` を編集すると `~/.config/nvim` に反映されます
 - `prompts/`: AI assistant 用の汎用プロンプト、作業方針、質問票
@@ -66,6 +67,25 @@ Neovim のプラグインは初回起動時に取得します。
 ./install.sh --only ghostty --dry-run
 ./install.sh --only ghostty
 ```
+
+### LaTeX を追加する
+
+普段は Typst を使い、LaTeX が必要になったら Ubuntu 26.04 で次を実行します。
+
+```sh
+./setup-latex.sh --dry-run
+./setup-latex.sh
+```
+
+Ubuntu の TeX Live パッケージから LuaLaTeX、`latexmk`、和文クラス `jlreq` と和文フォントを導入します。新規の和文プロジェクトでは、リポジトリのルートからテンプレートをコピーしてビルドできます。
+
+```sh
+cp -r templates/latex-ja ../latex-project
+cd ../latex-project
+latexmk main.tex
+```
+
+プロジェクト内の `.latexmkrc` で LuaLaTeX を指定し、PDF は `build/main.pdf` に出力します。既存プロジェクトや提出先のテンプレートでは、指定されたエンジンとビルド手順に従ってください。
 
 ## ローカル設定
 
