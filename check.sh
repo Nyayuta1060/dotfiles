@@ -132,7 +132,7 @@ esac
 
 cd "$repo_dir"
 
-for file in check.sh bootstrap.sh install.sh setup-latex.sh home/bashrc home/shell/common.sh; do
+for file in check.sh bootstrap.sh install.sh setup.sh setup-latex.sh home/bashrc home/shell/common.sh; do
   bash -n "$file"
 done
 sh -n home/profile

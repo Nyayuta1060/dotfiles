@@ -10,12 +10,21 @@
 - `config/`: `$XDG_CONFIG_HOME`、通常は `~/.config` 配下に置く設定
 - `install.sh`: 管理対象ファイルをホームディレクトリへシンボリックリンクするスクリプト
 - `bootstrap.sh` は Ubuntu 26.04 のパッケージ導入と設定のリンクをまとめて実行します
+- `setup.sh` はセットアップ方法を対話式で選べます
 - `setup-latex.sh` と `templates/latex-ja/` は LaTeX が必要なときに使います
 - `check.sh`: シェル設定、リンク元、Ghostty 設定を検証するスクリプト
 - Neovim: `config/nvim/` を編集すると `~/.config/nvim` に反映されます
 - `prompts/`: AI assistant 用の汎用プロンプト、作業方針、質問票
 
 ## 使い方
+
+### 対話式セットアップ
+
+```sh
+./setup.sh
+```
+
+Ubuntu 26.04 Desktop の一括セットアップ、設定ファイルのリンク、LaTeX の追加、一括セットアップと LaTeX の両方から選べます。実行予定を確認し、`y` を入力して適用します。設定ファイルのリンクはすでにツールを導入済みの端末でも使えます。
 
 ### Ubuntu 26.04 Desktop にまとめてセットアップ
 
